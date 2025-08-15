@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec:
+  replicas: 3 # Desired number of NGINX Pods
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx # Label for the Pods, used by the Service selector
+    spec:
+      containers:
+      - name: nginx-container
+        image: nginx:latest # Use the latest NGINX image
+        ports:
+        - containerPort: 80 # The port the NGINX container listens on
